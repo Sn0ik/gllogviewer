@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLLogViewer by GasLab — Мобильный анализатор логов ДВС для Android</title>
+  <meta name="description" content="Профессиональный просмотрщик логов телеметрии ДВС для Android-смартфонов и автомагнитол: VCDS, EMU Black (.emublog3), Link G4X (.llgx), EcuTek, MegaSquirt (.msl), 2D Heatmap и сравнение заездов." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <img src="assets/logo.png" alt="GLLogViewer Logo" class="brand-logo" />
+        <span class="brand-text">
+          <span class="brand-name">GLLogViewer</span>
+          <span class="brand-sub">by GasLab Automotive</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="#formats">Форматы</a>
+        <a href="#features">Возможности</a>
+        <a href="#screenshots">Скриншоты</a>
+        <a href="#pricing">Цена</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="download/GLLogViewer-v1.0.apk" download class="btn btn-outline btn-sm">Скачать APK</a>
+        <a href="https://t.me/sn0ik?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BA%D0%BB%D1%8E%D1%87%20GLLogViewer%20(1000%20%D1%80%D1%83%D0%B1)." target="_blank" rel="noopener" class="btn btn-primary btn-sm">Купить — 1000 ₽</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge-row">
+            <span class="badge">Android 7.0+ · Смартфоны, планшеты, ГУ</span>
+            <span class="badge badge-green">Полностью офлайн · Без подписок</span>
+          </div>
+
+          <h1>Анализ логов ДВС <span class="accent">прямо с телефона</span> или автомагнитолы</h1>
+
+          <p class="hero-lead">
+            <strong>GLLogViewer</strong> открывает логи <strong>VCDS / Вася Диагност</strong>, бинарные файлы <strong>ECUMaster EMU Black V3</strong>, <strong>Link ECU G4X</strong>, <strong>EcuTek</strong>, <strong>MegaSquirt</strong> и любые <strong>CSV</strong>. Стройте графики, 2D-карты калибровки, сравнивайте заезды и отправляйте нарезанные фрагменты настройщику прямо из машины — без ноутбука.
+          </p>
+
+          <div class="hero-cta">
+            <a href="https://t.me/sn0ik?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%83%D1%8E%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8E%20GLLogViewer%20%D0%B7%D0%B0%201000%20%D1%80%D1%83%D0%B1." target="_blank" rel="noopener" class="btn btn-telegram btn-lg">
+              💬 Купить ключ в Telegram — 1000 ₽
+            </a>
+            <a href="download/GLLogViewer-v1.0.apk" download class="btn btn-outline btn-lg">
+              ⬇ Скачать APK (v1.0 · 1.6 МБ)
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <span><strong>Бесплатный тест:</strong> встроенный демо-лог + 3 канала / 10 сек на своих файлах</span>
+            <span><strong>Лицензия:</strong> 1000 ₽ разово, навсегда</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="phone-glow"></div>
+          <div class="floating-chip chip-top">
+            <strong>200× Pinch-to-Zoom</strong>
+            <span>Точный курсор + выноски</span>
+          </div>
+          <div class="phone-frame">
+            <img
+              src="assets/screenshots/chart-main.png"
+              alt="Главный экран GLLogViewer с графиками наддува, MAF и температурой"
+              data-lightbox
+              data-caption="Главный экран телеметрии: кривые параметров, курсор времени с выносками и панель управления каналами"
+            />
+          </div>
+          <div class="floating-chip chip-bottom">
+            <strong>2D Heatmap + Overlay</strong>
+            <span>Карта откатов, смеси и буста</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supported Formats -->
+    <section id="formats" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Совместимость из коробки</span>
+          <h2>Открывает популярные ЭБУ и диагностические логи без конвертации</h2>
+          <p>Тапните по файлу прямо в Telegram, WhatsApp, почте или на USB-флешке — приложение само распознает формат и кодировку.</p>
+        </div>
+
+        <div class="formats-grid">
+          <article class="format-card">
+            <div class="format-top">
+              <span class="format-title">ECUMaster EMU Black V3</span>
+              <span class="format-ext">.emublog3 / .bin</span>
+            </div>
+            <p>Нативный бинарный декодер (включая GZIP-сжатые файлы). Более 120 каналов: RPM, Boost, AFR, УОЗ, Knock по цилиндрам 1–6, давления, VVT, DBW с частотой до 100 Гц.</p>
+          </article>
+
+          <article class="format-card">
+            <div class="format-top">
+              <span class="format-title">Link ECU G4X / PCLink</span>
+              <span class="format-ext">.llgx / .csv</span>
+            </div>
+            <p>Прямое чтение бинарных логов G4X и табличных выгрузок PCLink с поддержкой индивидуальных временных осей каждого параметра и сортировкой ключевых каналов.</p>
+          </article>
+
+          <article class="format-card">
+            <div class="format-top">
+              <span class="format-title">VCDS / Вася Диагност</span>
+              <span class="format-ext">.csv (Group &amp; UDS)</span>
+            </div>
+            <p>Поддержка классических групп VAG-COM и современных UDS-логов (EDC17 / MED17 / 3.0 TDI). Автоматически убирает пустые/нерабочие колонки и объединяет подзаголовки.</p>
+          </article>
+
+          <article class="format-card">
+            <div class="format-top">
+              <span class="format-title">EcuTek ECU Connect</span>
+              <span class="format-ext">.csv</span>
+            </div>
+            <p>Корректный разбор метаданных <code>#Encoding</code>, <code>#Vehicle</code>, единиц измерения и высокочастотной телеметрии без ручной чистки в Excel.</p>
+          </article>
+
+          <article class="format-card">
+            <div class="format-top">
+              <span class="format-title">MegaSquirt / TunerStudio</span>
+              <span class="format-ext">.msl</span>
+            </div>
+            <p>Нативное чтение логов MS2Extra / MS3 / TunerStudio с определением времени и сохранением оригинальной структуры при обрезке.</p>
+          </article>
+
+          <article class="format-card">
+            <div class="format-top">
+              <span class="format-title">Любой Standard CSV</span>
+              <span class="format-ext">.csv / .txt</span>
+            </div>
+            <p>Автоопределение разделителей (запятая, точка с запятой, табуляция), кодировок UTF-8 / Windows-1251 и формата времени (секунды или <code>ЧЧ:ММ:СС</code>).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Инструментарий настройщика и владельца</span>
+          <h2>Всё, что нужно для разбора заезда на дороге и на диностенде</h2>
+          <p>Тёмный контрастный интерфейс не слепит в салоне ночью и удобно управляется пальцами как на смартфоне, так и на экране автомагнитолы.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h3>Графики и разделение экрана</h3>
+            <p>Зум до 200×, плавная прокрутка и разделение области графика на 1, 2 или 3 независимые зоны — отделите наддув от УОЗ и топливных коррекций.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🎚️</div>
+            <h3>Нормализация 0–100% и физика</h3>
+            <p>Переключайте масштабирование для всего графика или отдельного канала, чтобы одновременно видеть RPM, Bar, градусы °C и проценты на одной высоте.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🗺️</div>
+            <h3>2D Heatmap (карта калибровки)</h3>
+            <p>Стройте тепловую таблицу по RPM (шаг 250 / 500 / 1000) и нагрузке/MAP в режимах MAX, MIN или AVG. Спецподсветка для каналов Knock / Retard.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Сравнение двух заездов (Overlay)</h3>
+            <p>Наложите второй лог пунктиром поверх первого и точно совместите момент старта ползунком сдвига времени с шагом 0.1 с — идеально для «до / после».</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">✂️</div>
+            <h3>Обрезка и отправка в 1 клик</h3>
+            <p>Выделите маркерами нужный разгон (например, только 3-ю передачу) и нажмите <code>EXP</code> — приложение сохранит чистый CSV и откроет отправку в Telegram.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h3>Умный фильтр каналов</h3>
+            <p>Поиск параметров по названию, смена цвета линии, кнопка «Снять нулевые» для мгновенной очистки списка от пустых датчиков и автокэш последнего файла.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section id="screenshots" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Живые скриншоты</span>
+          <h2>Посмотрите, как приложение выглядит в работе</h2>
+          <p>Нажмите на любой снимок, чтобы открыть в полном размере.</p>
+        </div>
+
+        <div class="screens-grid">
+          <article class="screen-card">
+            <div class="screen-media">
+              <img
+                src="assets/screenshots/chart-main.png"
+                alt="График телеметрии и панель параметров"
+                data-lightbox
+                data-caption="Режим графика: выноски значений у курсора, настраиваемые цвета линий и список параметров с текущими показаниями"
+              />
+            </div>
+            <div class="screen-body">
+              <h3>Телеметрия и выноски у курсора</h3>
+              <p>Перемещайте курсор касанием, включайте подписи у линии или вдоль левой оси и контролируйте все каналы в реальном времени.</p>
+            </div>
+          </article>
+
+          <article class="screen-card">
+            <div class="screen-media">
+              <img
+                src="assets/screenshots/chart-split-trim.png"
+                alt="Разделение экрана на 2 области и режим обрезки лога"
+                data-lightbox
+                data-caption="Разделение экрана на 2 зоны и визуальная обрезка замера маркерами Старт / Конец с экспортом EXP"
+              />
+            </div>
+            <div class="screen-body">
+              <h3>Split Panes + визуальная обрезка</h3>
+              <p>Разделяйте график на 2–3 панели, обрезайте лишние холостые участки маркерами «Старт / Конец» и отправляйте готовый фрагмент настройщику.</p>
+            </div>
+          </article>
+
+          <article class="screen-card">
+            <div class="screen-media">
+              <img
+                src="assets/screenshots/heatmap-2d.png"
+                alt="2D Heatmap карта калибровки по RPM и нагрузке"
+                data-lightbox
+                data-caption="Вкладка 2D Карта: тепловая матрица по осям X/Y с режимами MAX, MIN, AVG и настраиваемым шагом RPM"
+              />
+            </div>
+            <div class="screen-body">
+              <h3>2D Heatmap — карта калибровки</h3>
+              <p>Наглядная матрица по осям RPM и нагрузки/буста: сразу видно пиковые значения, просадки или точки возникновения детонации.</p>
+            </div>
+          </article>
+
+          <article class="screen-card wide">
+            <div class="screen-media">
+              <img
+                src="assets/screenshots/landscape-hud.png"
+                alt="Альбомный режим для планшета и автомагнитолы"
+                data-lightbox
+                data-caption="Альбомный режим для планшетов и головных устройств (ГУ): слева панель каналов с изменяемой шириной, справа — широкий график"
+              />
+            </div>
+            <div class="screen-body">
+              <h3>Горизонтальный режим для ГУ и планшетов</h3>
+              <p>Автоматическая перестройка под экран автомагнитолы: слева удобный список каналов с перетягиваемой границей, справа — широкоформатный график.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Тариф и лицензия</span>
+          <h2>Попробуйте бесплатно, активируйте один раз и навсегда</h2>
+          <p>Никаких ежемесячных подписок, облачных аккаунтов и привязки к интернету.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div>
+              <h3>Бесплатная версия</h3>
+              <p class="price-desc">Чтобы проверить совместимость с вашим телефоном, магнитолой и форматом логов.</p>
+              <div class="price-value">
+                <span class="price-amount">0 ₽</span>
+                <span class="price-period">без ограничений по времени</span>
+              </div>
+              <ul class="check-list">
+                <li>Полный доступ ко всем функциям на встроенном Демо-логе</li>
+                <li>Проверка автоопределения ваших файлов</li>
+                <li>2D Heatmap, разделение экрана, скриншоты и обрезка</li>
+                <li class="muted">На своих логах отображаются первые 3 параметра и первые 10 секунд</li>
+              </ul>
+            </div>
+
+            <a href="download/GLLogViewer-v1.0.apk" download class="btn btn-outline btn-lg">
+              ⬇ Скачать APK бесплатно
+            </a>
+          </article>
+
+          <article class="price-card pro">
+            <span class="price-tag-badge">Полный доступ</span>
+            <div>
+              <h3>Полная версия (PRO)</h3>
+              <p class="price-desc">Бессрочная лицензия для полноценной работы с любыми логами любой длительности.</p>
+              <div class="price-value">
+                <span class="price-amount">1 000 ₽</span>
+                <span class="price-period">разовый платёж · навсегда</span>
+              </div>
+              <ul class="check-list">
+                <li>Без ограничений на количество каналов (хоть 100+ параметров)</li>
+                <li>Полная длительность любых заездов без обрезки 10 секунд</li>
+                <li>Сравнение двух логов, 2D Heatmap, экспорт обрезанных CSV и скриншоты</li>
+                <li>Активация по ключу — работает 100% офлайн без интернета</li>
+                <li>Прямая поддержка и помощь по форматам от разработчика в Telegram</li>
+              </ul>
+            </div>
+
+            <a href="https://t.me/sn0ik?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BA%D0%BB%D1%8E%D1%87%20GLLogViewer%20%D0%B7%D0%B0%201000%20%D1%80%D1%83%D0%B1." target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+              💬 Купить в Telegram (@sn0ik)
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Activate -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Активация за 1 минуту</span>
+          <h2>Как получить полную версию</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Установите APK</h3>
+            <p>Скачайте приложение прямо здесь и установите на смартфон, планшет или автомагнитолу Android 7.0+.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Откройте «Активация»</h3>
+            <p>В меню приложения (⋮) выберите «Активация / Ключ» и нажмите кнопку <strong>«Купить в Telegram»</strong>.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Отправьте Device ID</h3>
+            <p>Ваш уникальный Device ID автоматически подставится в сообщение автору (<code>@sn0ik</code>). Оплатите 1000 ₽.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <h3>Введите ключ</h3>
+            <p>Вставьте полученный ключ активации в приложение — все ограничения снимутся мгновенно и навсегда.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Вопросы и ответы</span>
+          <h2>Частые вопросы перед покупкой</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Нужен ли интернет для работы приложения после покупки?</summary>
+            <p>Нет. И чтение логов, и проверка лицензионного ключа работают полностью локально на вашем устройстве — приложение можно спокойно использовать в подземном паркинге, на треке или в ГУ без SIM-карты.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Подойдёт ли приложение для китайской Android-магнитолы (Teyes, Topway и т.д.)?</summary>
+            <p>Да, минимальная версия — Android 7.0 (API 24). Интерфейс автоматически адаптируется под горизонтальные экраны автомагнитол, поддерживает USB-флешки и полноэкранный режим.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Что делать, если мой CSV-лог имеет нестандартный формат?</summary>
+            <p>В приложении есть 7 пресетов парсера и универсальный режим Standard CSV с автоопределением разделителя и кодировки. Если ваш лог всё же не откроется корректно — напишите в Telegram <code>@sn0ik</code> и отправьте пример файла, мы поможем или добавим поддержку.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Почему при сравнении двух логов нужно использовать одинаковые файлы?</summary>
+            <p>Для корректного наложения графиков в режиме Overlay оба файла должны содержать одинаковый набор параметров (колонок), чтобы приложение сопоставило одноимённые каналы.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Можно ли выбрать русский или английский язык?</summary>
+            <p>Да, переключение между русским и английским языком доступно прямо в меню приложения без перезагрузки телефона.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Готовы разбирать логи без ноутбука?</h2>
+            <p>Скачайте GLLogViewer прямо сейчас, протестируйте на своём логе или оформите вечную лицензию за 1000 ₽ в Telegram.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="download/GLLogViewer-v1.0.apk" download class="btn btn-outline btn-lg">⬇ Скачать APK</a>
+            <a href="https://t.me/sn0ik?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BA%D0%BB%D1%8E%D1%87%20GLLogViewer%20%D0%B7%D0%B0%201000%20%D1%80%D1%83%D0%B1." target="_blank" rel="noopener" class="btn btn-primary btn-lg">💬 Купить за 1000 ₽ в Telegram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 GasLab Automotive Software · GLLogViewer v1.0</div>
+      <div class="footer-links">
+        <a href="https://t.me/sn0ik" target="_blank" rel="noopener">Поддержка и покупка: Telegram @sn0ik</a>
+        <a href="download/GLLogViewer-v1.0.apk" download>Прямой APK (v1.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр скриншота">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Закрыть">&times;</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="" />
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

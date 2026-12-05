@@ -236,8 +236,8 @@ a {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 48px;
+  grid-template-columns: 0.98fr 1.02fr;
+  gap: 38px;
   align-items: center;
 }
 
@@ -317,31 +317,58 @@ a {
   position: relative;
   display: flex;
   justify-content: center;
+  width: 100%;
 }
 
 .phone-glow {
   position: absolute;
-  inset: 12% 10%;
-  background: radial-gradient(circle, rgba(0, 229, 255, 0.26), rgba(0, 255, 102, 0.1) 55%, transparent 72%);
+  inset: 10% 8%;
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.24), rgba(0, 255, 102, 0.1) 55%, transparent 72%);
   filter: blur(36px);
   z-index: 0;
+}
+
+.hero-phones {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 0.58fr 1fr;
+  gap: 18px;
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+}
+
+.hero-side-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  min-width: 0;
 }
 
 .phone-frame {
   position: relative;
   z-index: 1;
-  width: min(340px, 100%);
+  width: 100%;
+  min-width: 0;
 }
 
 .phone-frame img {
+  display: block;
   width: 100%;
   height: auto;
   filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.58));
   cursor: zoom-in;
+  transition: transform 0.2s ease;
+}
+
+.phone-frame img:hover {
+  transform: translateY(-2px);
 }
 
 .floating-chip {
-  position: absolute;
+  position: relative;
   z-index: 2;
   background: rgba(18, 24, 34, 0.92);
   border: 1px solid var(--border);
@@ -357,19 +384,7 @@ a {
   font-size: 0.92rem;
 }
 
-.chip-top {
-  top: 26px;
-  left: -18px;
-  border-color: rgba(0, 229, 255, 0.35);
-}
-
-.chip-top strong {
-  color: var(--cyan);
-}
-
 .chip-bottom {
-  bottom: 42px;
-  right: -16px;
   border-color: rgba(0, 255, 102, 0.35);
 }
 
@@ -1206,12 +1221,8 @@ section[id] {
     scroll-margin-top: 122px;
   }
 
-  .chip-top {
-    left: 6px;
-  }
-
-  .chip-bottom {
-    right: 6px;
+  .hero-phones {
+    max-width: 540px;
   }
 }
 
@@ -1296,15 +1307,25 @@ section[id] {
     font-size: 0.84rem;
   }
 
-  .phone-frame {
-    width: min(250px, 68vw);
+  .hero-phones {
+    grid-template-columns: 0.58fr 1fr;
+    gap: 10px;
+  }
+
+  .hero-side-col {
+    gap: 8px;
+    align-items: stretch;
   }
 
   .floating-chip.chip-bottom {
-    right: 0;
-    bottom: 16px;
-    padding: 8px 12px;
-    font-size: 0.78rem;
+    padding: 7px 10px;
+    font-size: 0.72rem;
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  .floating-chip.chip-bottom strong {
+    font-size: 0.8rem;
   }
 
   .section {
